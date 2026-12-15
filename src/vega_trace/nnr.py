@@ -1,5 +1,5 @@
-"""nnr.py - the staged neural-network-reader pieces that need no model: the prompt battery and observe ledger (NNR-007), the stamped-prediction calibration (NNR-008) and the salted keyed trace
-commitment (NNR-010). From the staging package NNR_ENABLEMENT_PACKAGE.md (2026-09-20); keyword probes found NNR-007 and NNR-010 text in none of the 21 filed provisionals, so treat this file as UNFILED matter.
+"""nnr.py - the staged neural-network-reader pieces that need no model: the prompt battery and observe ledger (activation-flow tracer), the stamped-prediction calibration (stamped-prediction calibrator) and the salted keyed trace
+commitment (keyed trace commitment).
 
   Battery / ObserveLedger   head profiles {(layer, head): magnitude} per prompt class (computational, cache, novel); cumulative pathway frequency across sessions; a determinism check (identical
                             repeated prompts should give identical profiles, variance 0.0); similarity between class mean profiles. Every observation is recorded with a SHA-256 body digest and a pointer
@@ -72,13 +72,13 @@ class ObserveLedger:
                 raise NnrRefused("%s is a sha256 hex digest" % w)
         p = _profile(profile)
         top = sorted(p.items(), key=lambda kv: (-kv[1], kv[0]))[:5]
-        rec = {"trace": "mapping", "kind": "nnr007_observation", "step": step_id, "class": prompt_class, "prompt_sha256": prompt_sha256, "body_sha256": _digest(p), "capsule_head": capsule_head,
+        rec = {"trace": "mapping", "kind": "observation_record", "step": step_id, "class": prompt_class, "prompt_sha256": prompt_sha256, "body_sha256": _digest(p), "capsule_head": capsule_head,
                "heads": len(p), "top": [[k[0], k[1], round(v, 4)] for k, v in top]}
         with self._lock:
             if self._stored + len(p) > MAX_STORED_HEADS:
                 raise NnrRefused("the ledger holds as many head magnitudes as it is allowed (%d)" % MAX_STORED_HEADS)
             try:
-                e = self.dag.record("TRACE_NNR007", rec)
+                e = self.dag.record("TRACE_OBSERVE", rec)
             except RecordRefused as exc:
                 raise NnrRefused(str(exc))
             for k, v in p.items():
