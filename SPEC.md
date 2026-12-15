@@ -198,7 +198,7 @@ prove_derivation(*args, **kwargs) → raises ProofUnavailable
 NnrRefused, ProofUnavailable exceptions
 ```
 
-**Behavior:** `observe` validates class ∈ {computational, cache, novel}, sha256 digests, finite non-negative magnitudes; records `TRACE_NNR007` with body_sha256 and capsule_head; updates cumulative and per-run profiles. `determinism` returns max per-head variance (0.0 = identical pathways). `stamp` hashes expectations before run; `grade` verifies stamp integrity, scores HIT/MISS per direction/tolerance; misses kept. `commit_trace` HMAC-SHA256(salt + nul + canonical_json) under key; `open_commitment` uses `hmac.compare_digest`. `prove_derivation` always raises `ProofUnavailable` (fail closed).
+**Behavior:** `observe` validates class ∈ {computational, cache, novel}, sha256 digests, finite non-negative magnitudes; records `TRACE_OBSERVE` with body_sha256 and capsule_head; updates cumulative and per-run profiles. `determinism` returns max per-head variance (0.0 = identical pathways). `stamp` hashes expectations before run; `grade` verifies stamp integrity, scores HIT/MISS per direction/tolerance; misses kept. `commit_trace` HMAC-SHA256(salt + nul + canonical_json) under key; `open_commitment` uses `hmac.compare_digest`. `prove_derivation` always raises `ProofUnavailable` (fail closed).
 
 **Failure modes:** Unknown class, bad digests, negative/NaN magnitudes, duplicate regions, tampered stamp, short salt/key (<16 bytes), bad types → `NnrRefused`. `prove_derivation` always fails closed.
 
