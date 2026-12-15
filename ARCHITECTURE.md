@@ -183,6 +183,6 @@ caller                          trace.py                    harmonic.py         
 | caller → signature.py | FACT-grade vectors + committed=True | `SignatureRefused` on non-FACT, non-committed, wrong length |
 | signature → caller | asserted value (None until 10 verified) | returns None, not zero, when basis insufficient |
 | caller → nnr.py | head profiles, expectations, trace records | `NnrRefused` on bad class, digests, magnitudes; `ProofUnavailable` on ZK proof |
-| nnr.py → custody chain | `TRACE_NNR007`, `TRACE_STAMP`, `TRACE_COMMIT` | chain validates; stamp tamper detected on grade |
+| nnr.py → custody chain | `TRACE_OBSERVE`, `TRACE_STAMP`, `TRACE_COMMIT` | chain validates; stamp tamper detected on grade |
 
 > **No model-side trust boundary:** this SDK never calls a model, never holds a signing key, never grants authority. It only produces telemetry records that land in the custody chain.
